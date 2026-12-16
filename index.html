@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEX IPA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #222;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.admin{background:#202020;color:white;border:0;
+ padding:10px 15px;border-radius:10px}
+main{padding:22px 18px}
+h2{font-size:23px}
+.search{
+ width:100%;padding:15px;border-radius:12px;
+ background:#191919;border:1px solid #333;
+ color:white;font-size:15px;outline:none;
+}
+.categories{display:flex;gap:10px;margin:20px 0}
+.categories button{
+ background:#191919;color:white;border:1px solid #333;
+ border-radius:10px;padding:12px 17px;
+}
+.categories button.active{background:white;color:black}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{
+ background:#171717;border:1px solid #292929;
+ padding:15px;border-radius:16px;
+}
+.app-icon{
+ width:55px;height:55px;border-radius:14px;
+ background:#292929;display:grid;place-items:center;
+ font-size:25px;margin-bottom:12px;
+}
+.card h3{margin:5px 0;font-size:17px}
+.card p{color:#888;font-size:12px}
+.download{
+ display:block;text-align:center;
+ background:white;color:black;text-decoration:none;
+ padding:11px;border-radius:9px;font-weight:bold;
+ margin-top:14px;
+}
+.empty{color:#777;text-align:center;padding:35px 5px}
+footer{text-align:center;color:#555;padding:35px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VEX IPA</div>
+ <button class="admin" onclick="alert('لوحة الإدارة قيد التجهيز')">ADMIN</button>
+</header>
+<main>
+ <h2>مكتبة التطبيقات</h2>
+ <input class="search" id="search"
+ placeholder="ابحث عن تطبيق..." oninput="render()">
+ <div class="categories">
+  <button class="active" onclick="filter('all',this)">الكل</button>
+  <button onclick="filter('apps',this)">التطبيقات</button>
+  <button onclick="filter('games',this)">الألعاب</button>
+ </div>
+ <div class="grid" id="grid"></div>
+</main>
+<footer>VEX IPA · BLACK EDITION</footer>
+<script>
+const apps=[];
+let current='all';
+function filter(type,button){
+ current=type;
+ document.querySelectorAll('.categories button')
+ .forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ render();
+}
+function render(){
+ const search=document.getElementById('search').value.toLowerCase();
+ const list=apps.filter(a=>
+ (current==='all'||a.type===current)&&
+ a.name.toLowerCase().includes(search)
+ );
+ document.getElementById('grid').innerHTML=list.length?
+ list.map(a=>`
+ <div class="card">
+ <div class="app-icon">${a.icon||'📱'}</div>
+ <h3>${a.name}</h3>
+ <p>${a.description||'تطبيق IPA'}</p>
+ <a class="download" href="${a.url}" target="_blank">تحميل</a>
+ </div>`).join(''):
+ '<div class="empty">لا توجد تطبيقات حالياً</div>';
+}
+render();
+</script>
+</body>
+</html>
